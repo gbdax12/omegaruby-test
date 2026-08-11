@@ -438,12 +438,17 @@ After beating Isabel:
   :::::
   :::::pokemon[Grovyle]
     - Echoed Voice (x2)
+    :::if{source="Mudkip" condition="!$ppuskip"}
     ::damage[+3 Echoed Voice vs Grovyle]{source="Mudkip" evolution=1 movePower=120 special=true combatStages=3 level=18 evs=1 opponentStat=31 healthThreshold=54 otherPowerModifier=1.2 theme=error}
-
+    :::
     ::damage[Grovyle's Quick Attack]{source="Mudkip" evolution=1 offensive=false movePower=40 level=18 evs=5 opponentLevel=20 opponentStat=35}
   :::::
   :::::pokemon[Wailmer]
-    - Echoed Voice (x2 if PP UP Skip)
+    - Echoed Voice (x2 if PP UP Skip) :info[Whirlpool residual damage is 7 (unless 0-3 HP IV, which is 6).]{color=blue}
+    :::if{source="Mudkip" condition="$ppuskip"}
+    ::damage[Wailmer's Water Gun]{source="Mudkip" evolution=1 offensive=false movePower=40 special=true level=18 opponentLevel=18 stab=true opponentStat=34 effectiveness=1}
+    ::damage[Wailmer's Whirlpool]{source="Mudkip" evolution=1 offensive=false movePower=35 special=true level=18 opponentLevel=18 stab=true opponentStat=34 effectiveness=1}
+    :::
   :::::
 :::::::
 
@@ -554,7 +559,7 @@ Head through the cave. After exiting, grab the Persim Berries from the middle bu
     :::if{source="Mudkip" condition="atk=(x / 15-24 / 0-5)" theme=error}
       **Bulldoze x2 is a 99.5 range.**
     :::
-    :::if{source="Mudkip" condition="atk=(x / 15+ / 6+)" theme=error}
+    :::if{source="Mudkip" condition="atk=(x / 25+ / 6+)" theme=error}
       **Bulldoze x2 is a 100% range.**
     :::
   :::::
@@ -670,7 +675,7 @@ Enter the cable car building (watch out for the spinner in front!) and talk to t
   :::::
   :::::pokemon[Golbat]{info="Faster at +1 at 34+ Speed (28+ / 12+ / 0+)" infoColor=blue}
     - Rock Tomb
-    :::if{source="Mudkip" condition="atk=(x / 19+ / 3+)"}
+    :::if{source="Mudkip" condition="atk=(x / 19+ / 3-14)"}
      - Rock Smash
     :::
     :::if{source="Mudkip" condition="atk=~(x / 19+ / 3+)"}
@@ -1344,6 +1349,8 @@ At the Pokémon Center, deposit Castform and Latias. PC heal Kyogre, but keep Ma
   :::
 :::::
 
+Pick up Elixir if skipped Leppas and did not get Ether from Rock Smash.
+
 :::::trainer[Export Theodore]
   :::pokemon[Sawk]{info="Faster at 85+ Speed (16+ / 0+ / 0+)" infoColor=blue}
     - Surf
@@ -1583,7 +1590,7 @@ Heal to full.
 :::::::
 
 - Heal to full.
-- Leppa Berry Surf if you didn't in the previous fight.
+- Elixir or Leppa Berry Surf if you didn't in the previous fight.
 - Remove Blue Orb if you equipped it before the last fight, and re-equip Mystic Water.
 
 :::::::trainer[Elite Four Drake]
@@ -1665,11 +1672,5 @@ Heal if below 75%.
     ::damage[+3 Surf vs Mega Metagross without Rain with Mystic Water]{source="Kyogre" special=true movePower=90 stab=true level=53 evs=6 opponentStat=144 healthThreshold=172 otherPowerModifier=1.2 combatStages=3 theme=error}
 
     ::damage[Metagross' Bullet Punch]{source="Kyogre" offensive=false movePower=40 stab=true level=53 evs=9 opponentLevel=59 opponentStat=185 effectiveness=0.5 otherModifier=1.3}
-  :::::
-:::::::
-
-:::::::trainer[Brendan 5]
-  :::::pokemon[Swellow]
-    - Calm Mind x1000
   :::::
 :::::::
